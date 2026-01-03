@@ -1,0 +1,258 @@
+[gd_scene load_steps=18 format=3 uid="uid://dp2mdgsokrbm7"]
+
+[ext_resource type="Texture2D" uid="uid://upsvw3x8hgt3" path="res://assets/imgs/WhiteChip.png" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://dw0sm81lwgiqx" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://dlmhnfbwe484c" path="res://scripts/animation.gd" id="2_p57ef"]
+[ext_resource type="Texture2D" uid="uid://b0uhetq3gr6xg" path="res://assets/imgs/sunburst.png" id="2_u5sy4"]
+[ext_resource type="Script" uid="uid://cgjqg1pw0eh3m" path="res://scripts/destroy_1sec.gd" id="3_gee14"]
+[ext_resource type="FontFile" uid="uid://cvs070goadcs2" path="res://assets/fonts/Fredoka-Bold.ttf" id="3_iywne"]
+[ext_resource type="Script" uid="uid://dgjacs2y00jia" path="res://scripts/stats.gd" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://cw38qaqghmyut" path="res://assets/imgs/FloorCasino.png" id="4_0tnpc"]
+[ext_resource type="FontFile" uid="uid://d3j7hv85gr3p6" path="res://assets/fonts/Fredoka-Regular.ttf" id="4_p57ef"]
+[ext_resource type="PackedScene" uid="uid://b4ikirv8lu7ri" path="res://scenes/SlotMachine.tscn" id="10_vtaks"]
+[ext_resource type="PackedScene" uid="uid://c3inlyid7cxnq" path="res://scenes/upgrade_button.tscn" id="11_kvpfn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5sy4"]
+bg_color = Color(0.023456654, 0.4938978, 0, 1)
+
+[sub_resource type="Animation" id="Animation_0tnpc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.2831855]
+}
+
+[sub_resource type="Animation" id="Animation_gee14"]
+resource_name = "spin_background"
+length = 30.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 30),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vtaks"]
+_data = {
+&"RESET": SubResource("Animation_0tnpc"),
+&"spin_background": SubResource("Animation_gee14")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
+bg_color = Color(0.76240367, 0.7624037, 0.7624035, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iywne"]
+content_margin_left = 175.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0.2969013, 0.14993116, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqjtg")
+
+[node name="Indicators" type="Control" parent="."]
+top_level = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Template" type="Label" parent="Indicators"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 20
+text = "+0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_gee14")
+
+[node name="DestroyTimer" type="Timer" parent="Indicators/Template"]
+
+[node name="TopPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="TopPanel"]
+modulate = Color(1, 1, 1, 0.7058824)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -231.40002
+offset_top = -153.60002
+offset_right = 263.74268
+offset_bottom = 173.25714
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+pivot_offset = Vector2(768, 512)
+texture = ExtResource("4_0tnpc")
+
+[node name="BottomPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -224.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+
+[node name="Background" type="TextureRect" parent="BottomPanel"]
+modulate = Color(1, 1, 1, 0.7058824)
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -93.0
+offset_top = -97.0
+offset_right = 107.0
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2831855
+scale = Vector2(1.2, 1.2)
+pivot_offset = Vector2(100, 100)
+texture = ExtResource("2_u5sy4")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="BottomPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+script = ExtResource("2_p57ef")
+
+[node name="Stats" type="VBoxContainer" parent="BottomPanel/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 160
+script = ExtResource("3_lnu2h")
+
+[node name="ChipsLabel" type="Label" parent="BottomPanel/MarginContainer/Stats"]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 25
+text = "0 Chips"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ChipsLabel2" type="Label" parent="BottomPanel/MarginContainer/Stats"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_p57ef")
+theme_override_font_sizes/font_size = 20
+text = "0 Per Seconds"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="BottomPanel/MarginContainer"]
+custom_minimum_size = Vector2(600, 225)
+layout_mode = 2
+
+[node name="ClickButton" type="TextureButton" parent="BottomPanel/MarginContainer/CenterContainer"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+texture_normal = ExtResource("1_uwrxv")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BottomPanel"]
+libraries = {
+&"": SubResource("AnimationLibrary_vtaks")
+}
+autoplay = "spin_background"
+
+[node name="BottomLeftPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -214.0
+offset_right = 453.0
+offset_bottom = -14.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="Label" type="Label" parent="BottomLeftPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_iywne")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_iywne")
+text = "UPGRADES"
+
+[node name="SlotMachine" parent="." instance=ExtResource("10_vtaks")]
+layout_mode = 1
+offset_left = -477.0
+offset_top = -232.0
+offset_right = -477.0
+offset_bottom = -232.0
+
+[node name="UpgradeButton" parent="." instance=ExtResource("11_kvpfn")]
+layout_mode = 1
+offset_left = -580.0
+offset_top = 103.0
+offset_right = -400.0
+offset_bottom = 343.0
+scale = Vector2(0.5, 0.5)
+
+[connection signal="chip_clicked" from="." to="BottomPanel/MarginContainer" method="_on_game_chip_clicked"]
+[connection signal="chips_changed" from="." to="BottomPanel/MarginContainer/Stats" method="_on_game_chips_changed"]
+[connection signal="timeout" from="Indicators/Template/DestroyTimer" to="Indicators/Template" method="_on_destroy_timer_timeout"]
+[connection signal="button_down" from="BottomPanel/MarginContainer/CenterContainer/ClickButton" to="." method="_on_click_button_button_down"]
+[connection signal="button_down" from="BottomPanel/MarginContainer/CenterContainer/ClickButton" to="BottomPanel/MarginContainer" method="_on_click_button_button_down"]
+[connection signal="button_up" from="BottomPanel/MarginContainer/CenterContainer/ClickButton" to="BottomPanel/MarginContainer" method="_on_click_button_button_up"]

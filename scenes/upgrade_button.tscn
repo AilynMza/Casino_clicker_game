@@ -1,0 +1,62 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3inlyid7cxnq"]
+
+[ext_resource type="FontFile" uid="uid://d3j7hv85gr3p6" path="res://assets/fonts/Fredoka-Regular.ttf" id="1_mdhk6"]
+[ext_resource type="Texture2D" uid="uid://bt6hbrfcioxks" path="res://assets/imgs/SlotMachine.png" id="2_isks0"]
+
+[node name="UpgradeButton" type="Control"]
+custom_minimum_size = Vector2(180, 240)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -120.0
+offset_right = 90.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+pivot_offset = Vector2(90, 120)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(25, 25)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/Button/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("1_mdhk6")
+theme_override_font_sizes/font_size = 24
+text = "Tragamonedas"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Panel/Button/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_isks0")
+expand_mode = 5
